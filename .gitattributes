@@ -1,0 +1,6 @@
+# gradlew должен иметь LF, иначе на Linux-раннере CI ломается (bad interpreter)
+android/gradlew text eol=lf
+*.sh text eol=lf
+
+# бинарь gradle wrapper не трогать
+*.jar binary
