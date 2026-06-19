@@ -23,6 +23,11 @@
   var AUTH_KEY = 'bt_auth';
   var loaded = false;
 
+  function boot(msg) {
+    try { (window.__bootlog || (window.__bootlog = [])).push('[gate] ' + msg); } catch (e) {}
+  }
+  boot('script running, app-src=' + APP_SRC);
+
   // ---------- загрузка оригинального приложения ----------
   function loadApp() {
     if (loaded || !APP_SRC) return;
@@ -46,7 +51,8 @@
     overlay = document.createElement('div');
     overlay.id = 'bio-gate';
     overlay.style.cssText = [
-      'position:fixed', 'inset:0', 'z-index:99999',
+      'position:fixed', 'top:0', 'left:0', 'right:0', 'bottom:0',
+      'width:100%', 'height:100%', 'z-index:99999',
       'background:#0f1117', 'color:#e7e9ee',
       "font-family:Manrope, system-ui, -apple-system, sans-serif",
       'display:flex', 'flex-direction:column',
@@ -138,9 +144,19 @@
     hideRetry();
     setStatus('Подтвердите вход');
 
-    waitForCapacitor(4000).then(function (NativeBiometric) {
-      // Не нативная среда (обычный браузер) — грузим приложение как обычно.
+    waitForCapacitor(5000).then(function (NativeBiometric) {
+      var cap = window.Capacitor;
+      var isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+      boot('native=' + isNative + ' plugin=' + (!!NativeBiometric));
+
       if (!NativeBiometric) {
+        // Нативная среда есть, но плагин не зарегистрирован — даём войти по паролю.
+        if (isNative) {
+          setStatus('Биометрия недоступна', true);
+          showRetry();
+          return;
+        }
+        // Обычный браузер — грузим приложение как обычно.
         removeOverlay();
         loadApp();
         return;

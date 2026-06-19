@@ -92,6 +92,35 @@ function injectGate() {
   // Убрать авто-загрузку bundle
   html = html.replace(re, '');
 
+  // Внедрить перехватчик ошибок в <head> — чтобы вместо чёрного экрана
+  // на устройстве был виден текст реальной ошибки (диагностика).
+  const errCatcher = `<script>
+(function(){
+  window.__bootlog = window.__bootlog || [];
+  window.__bootlog.push('html-loaded');
+  function show(title, detail){
+    var d = document.getElementById('boot-error');
+    if(!d){ d = document.createElement('div'); d.id='boot-error';
+      d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483647;background:#1a0e0e;color:#ffd7d7;font:12px/1.5 monospace;padding:18px;overflow:auto;white-space:pre-wrap;';
+      (document.body||document.documentElement).appendChild(d);
+    }
+    d.textContent='\\u26a0 '+title+'\\n\\n'+detail+'\\n\\n--- boot log ---\\n'+window.__bootlog.join('\\n');
+  }
+  window.__showError = show;
+  window.addEventListener('error', function(e){
+    show('JS error', (e.message||'')+'\\n'+(e.filename||'')+':'+(e.lineno||'')+'\\n'+((e.error&&e.error.stack)||''));
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    var r=e.reason; show('Promise rejected', (r&&(r.stack||r.message))||String(r));
+  });
+})();
+</script>`;
+  if (/<head[^>]*>/i.test(html)) {
+    html = html.replace(/(<head[^>]*>)/i, `$1\n    ${errCatcher}`);
+  } else {
+    html = errCatcher + html;
+  }
+
   // Скопировать сам шлюз в www/
   fs.copyFileSync(GATE_SRC, path.join(WWW, 'bio-gate.js'));
 
