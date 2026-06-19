@@ -1,0 +1,11 @@
+{
+  "appId": "com.alivantiz.lepeshki",
+  "appName": "Лепёшки",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,23 @@
+# deps
+node_modules/
+
+# generated web build (rebuilt by prepare-www / CI)
+www/
+.tracker-src/
+
+# capacitor / android build outputs
+android/app/build/
+android/build/
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/release/
+*.apk
+*.aab
+*.keystore
+!debug.keystore
+
+# misc
+.DS_Store
+*.log

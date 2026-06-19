@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Лепёшки</string>
+    <string name="title_activity_main">Лепёшки</string>
+    <string name="package_name">com.alivantiz.lepeshki</string>
+    <string name="custom_url_scheme">com.alivantiz.lepeshki</string>
+</resources>

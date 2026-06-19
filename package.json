@@ -1,0 +1,23 @@
+{
+  "name": "lepeshki-android",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Android-обёртка (Capacitor) для проекта Alivantiz/tracker. Оригинальный проект не модифицируется.",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.mjs",
+    "sync": "cap sync android",
+    "add:android": "cap add android",
+    "build:web": "npm run prepare:www && npm run sync",
+    "build:apk": "npm run build:web && cd android && gradlew.bat assembleDebug",
+    "build:apk:unix": "npm run build:web && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "capacitor-native-biometric": "^4.2.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

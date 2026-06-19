@@ -1,0 +1,68 @@
+name: Build Android APK
+
+# Сборка APK в облаке GitHub. Локально ничего ставить не нужно.
+# Запуск: вручную (Actions -> Build Android APK -> Run workflow) или на push в main.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    # Ключи Supabase / пароль приложения встраиваются в сборку Vite на этом шаге.
+    # Задайте их в Settings -> Secrets and variables -> Actions (необязательно).
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      VITE_APP_PASSWORD: ${{ secrets.VITE_APP_PASSWORD }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install wrapper dependencies
+        run: npm install
+
+      - name: Build web + inject biometric gate
+        # prepare:www клонирует оригинальный Alivantiz/tracker, собирает его
+        # и внедряет биометрический шлюз в копию (оригинал не меняется).
+        run: npm run prepare:www
+
+      - name: Capacitor sync
+        run: npx cap sync android
+
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/lepeshki.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lepeshki-apk
+          path: out/lepeshki.apk
+          if-no-files-found: error
