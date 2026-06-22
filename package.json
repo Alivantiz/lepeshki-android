@@ -7,6 +7,7 @@
   "scripts": {
     "prepare:www": "node scripts/prepare-www.mjs",
     "icons": "node scripts/generate-icons.mjs && cap assets generate --android",
+    "keystore": "node scripts/generate-debug-keystore.mjs",
     "sync": "cap sync android",
     "add:android": "cap add android",
     "build:web": "npm run prepare:www && npm run sync",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^6.2.0"
+    "@capacitor/cli": "^6.2.0",
+    "node-forge": "^1.4.0"
   }
 }
