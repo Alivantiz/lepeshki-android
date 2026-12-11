@@ -116,3 +116,4 @@ tracker-android/
 - Для своей иконки положите `icon.png` (1024×1024) и используйте
   [`@capacitor/assets`](https://github.com/ionic-team/capacitor-assets):
   `npx @capacitor/assets generate --android`.
+- 2026-12-11: пересборка под новый дизайн трекера (d01c624)
