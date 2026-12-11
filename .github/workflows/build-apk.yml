@@ -36,6 +36,9 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # пакет 'tools' (по умолчанию) удалён из Android SDK — ставим только нужное
+          packages: 'platform-tools'
 
       - name: Install wrapper dependencies
         run: npm install
