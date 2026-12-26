@@ -117,3 +117,4 @@ tracker-android/
   [`@capacitor/assets`](https://github.com/ionic-team/capacitor-assets):
   `npx @capacitor/assets generate --android`.
 - 2026-12-11: пересборка под новый дизайн трекера (d01c624)
+- 2026-12-26: пересборка: сдача денег, напоминания, копии (a9281dc)
